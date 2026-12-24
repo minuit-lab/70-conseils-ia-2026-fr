@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini absent dans Gmail en France : pourquoi le panneau n&#x27;apparaît pas, tests du 24 décembre 2026</title>
+<meta name="description" content="Aucun panneau Gemini dans Gmail sur le premier compte testé en France le 24 décembre 2026, panneau Demander Gemini présent et répondant sur le compte Workspace professionnel. Les vérifications dans l&#x27;ordre, limites dites. Compilation indépendante, non affiliée à Google.">
+<meta name="keywords" content="Gemini absent Gmail, Demander à Gemini Gmail, bouton Gemini Gmail n&#x27;apparaît pas">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gemini absent dans Gmail en France : les vérifications dans le bon ordre">
+<meta property="og:description" content="Aucun panneau Gemini dans Gmail sur le premier compte testé en France le 24 décembre 2026, panneau Demander Gemini présent et répondant sur le compte Workspace professionnel. Les vérifications dans l&#x27;ordre, limites dites. Compilation indépendante, non affiliée à Google.">
+<meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gemini absent dans Gmail en France : les vérifications dans le bon ordre", "description": "Aucun panneau Gemini dans Gmail sur le premier compte testé en France le 24 décembre 2026, panneau Demander Gemini présent et répondant sur le compte Workspace professionnel. Les vérifications dans l'ordre, limites dites. Compilation indépendante, non affiliée à Google.", "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "isPartOf": {"@type": "CollectionPage", "name": "70 conseils IA de Google triés pour la France"}}</script>
+<style>
+:root{
+  --papier:#faf7f0; --encre:#171512; --encre-douce:#4a463d;
+  --ligne:#c9c1ae; --bleu:#22384f; --rouge:#9c3a2b;
+  --jaune:#e8a812; --jaune-pale:#ffe58a; --vert:#14532d; --blanc:#fffdf7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);
+  font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55}
+h1,h2,h3,.serif{font-family:"Noto Serif",Georgia,"Times New Roman",serif}
+a{color:var(--bleu);text-underline-offset:3px}
+a:hover{color:var(--rouge)}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+.lien-evitement{position:absolute;left:-9999px;top:0;background:var(--encre);
+  color:var(--papier);padding:10px 16px;z-index:10}
+.lien-evitement:focus{left:0;color:var(--papier)}
+.barres{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;height:10px}
+.barres span:nth-child(1){background:var(--bleu)}
+.barres span:nth-child(2){background:var(--rouge)}
+.barres span:nth-child(3){background:var(--jaune)}
+.barres span:nth-child(4){background:var(--vert)}
+.conteneur{max-width:1180px;margin:0 auto;padding:0 28px}
+.ligne-haut{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--encre);font-size:14px}
+.ligne-haut strong{font-weight:700}
+.non-affilie{font-weight:700}
+/* Premier écran */
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;
+  padding:34px 0 32px;border-bottom:6px double var(--encre)}
+.registre-mention{font-size:15px;font-weight:700;color:var(--encre-douce);margin:0 0 14px}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.03;margin:0 0 14px;font-weight:700}
+h1 .barre-soixante-dix{position:relative;white-space:nowrap;color:var(--encre-douce)}
+h1 .barre-soixante-dix::after{content:"";position:absolute;left:-4%;right:-4%;top:54%;
+  height:7px;background:var(--rouge);transform:rotate(-4deg)}
+.promesse{font-family:"Noto Serif",Georgia,serif;font-size:clamp(21px,2.8vw,30px);
+  line-height:1.28;margin:0 0 18px}
+.promesse .cinq-mot{color:var(--vert);font-weight:700}
+.promesse .france-mot{box-shadow:inset 0 -0.38em 0 var(--jaune-pale)}
+/* Bilan chiffré du premier écran : 5 premier compte, 4 seulement Workspace,
+   2 partiels, 1 non testable, soit 9 sur 12 au moins un compte */
+.bilan{border-top:3px solid var(--encre);border-bottom:1px solid var(--encre);
+  padding:12px 0 4px;margin:0 0 20px}
+.bilan-titre{font-weight:700;font-size:14px;margin:0 0 8px}
+.bilan-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  list-style:none;margin:0;padding:0}
+.bilan-grille li{border-left:5px solid var(--ligne);padding-left:9px}
+.bilan-grille li.b-marche{border-left-color:var(--vert)}
+.bilan-grille li.b-partiel{border-left-color:var(--jaune)}
+.bilan-grille li.b-workspace{border-left-color:var(--bleu)}
+.bilan-grille li.b-non-testable{border-left-color:var(--rouge)}
+.bilan-grille .b-nombre{display:block;font-family:"Noto Serif",Georgia,serif;
+  font-size:38px;font-weight:700;line-height:1}
+.bilan-grille .b-libelle{display:block;font-size:13px;line-height:1.3;
+  color:var(--encre-douce);margin-top:4px}
+.bilan-note{font-size:14px;color:var(--encre-douce);margin:10px 0 8px}
+.hero p.explication{max-width:38em;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
+.actions a{display:inline-block;border:2px solid var(--encre);padding:11px 18px;
+  color:var(--encre);text-decoration:none;font-weight:700;background:var(--blanc)}
+.actions a.principal{background:var(--encre);color:var(--papier)}
+.actions a:hover{background:var(--jaune-pale);color:var(--encre)}
+.preuve{border-top:1px solid var(--encre);border-bottom:1px solid var(--ligne);
+  padding:14px 0;font-size:15px;max-width:42em}
+.preuve .grand-nombre{font-family:"Noto Serif",Georgia,serif;font-size:30px;
+  font-weight:700;color:var(--rouge)}
+.preuve p{margin:4px 0}
+.statuts-ligne{font-size:15px;margin:14px 0 0}
+.statuts-ligne strong{font-family:"Noto Serif",Georgia,serif;font-size:20px}
+.chiffres{text-align:right;align-self:start;padding-top:2px}
+.chiffres .etape{display:block;font-family:"Noto Serif",Georgia,serif;font-weight:700}
+.chiffres .etape .quoi{font-family:"Noto Sans",system-ui,sans-serif;font-size:15px;
+  font-weight:700;color:var(--encre-douce);margin-left:10px}
+.chiffres .soixante-dix{position:relative;display:inline-block;
+  font-size:clamp(44px,5vw,62px);line-height:1;color:#a79c86}
+.chiffres .soixante-dix::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;
+  height:7px;background:var(--rouge);transform:rotate(-7deg)}
+.chiffres .douze{display:inline-block;font-size:clamp(62px,7.5vw,92px);
+  line-height:1;color:var(--bleu)}
+.chiffres .cinq{display:inline-block;font-size:clamp(84px,10vw,124px);
+  line-height:.95;color:var(--vert)}
+.chiffres .neuf{display:inline-block;font-size:clamp(110px,13vw,168px);
+  line-height:.95;color:var(--bleu)}
+.chiffres .fleche{display:block;font-size:26px;color:var(--encre-douce);
+  line-height:1.1;margin:2px 0}
+.chiffres .legende{font-size:15px;color:var(--encre-douce);margin-top:12px}
+/* Sections */
+section{padding:46px 0 8px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 10px}
+h2 .numero-section{color:var(--rouge);margin-right:.35em}
+.intro-section{max-width:44em;margin:0 0 26px}
+.regle-section{border:0;border-top:3px solid var(--encre);margin:0 0 30px}
+/* Recherche */
+.recherche{border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);
+  padding:22px 0}
+.recherche-grille{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.1fr auto;gap:14px;
+  align-items:end}
+.champ label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.champ input,.champ select{width:100%;font:inherit;padding:12px;
+  border:2px solid var(--encre);border-radius:0;background:var(--blanc);color:var(--encre)}
+button{font:inherit;font-weight:700;border:2px solid var(--encre);border-radius:0;
+  background:var(--blanc);color:var(--encre);padding:12px 18px;cursor:pointer}
+button:hover{background:var(--jaune-pale)}
+.compteur{font-size:16px;margin:16px 0 0}
+.compteur strong{font-family:"Noto Serif",Georgia,serif;font-size:22px}
+mark{background:var(--jaune-pale);color:inherit;padding:0 1px}
+/* Classement corrigé après les tests du 24 décembre 2026 */
+.groupe-bilan h3{font-size:clamp(24px,3vw,32px);margin:34px 0 4px}
+.groupe-bilan:first-of-type h3{margin-top:8px}
+ol.classement-liste{list-style:none;margin:0;padding:0}
+ol.classement-liste li{display:grid;grid-template-columns:84px 1fr 250px;gap:24px;
+  align-items:baseline;padding:16px 0 16px 16px;border-top:1px solid var(--ligne);
+  border-left:6px solid var(--vert)}
+ol.classement-liste li.test-partiel{border-left-color:var(--jaune)}
+ol.classement-liste li.test-marche-workspace{border-left-color:var(--bleu)}
+ol.classement-liste li.test-non-testable{border-left-color:var(--rouge)}
+.classement-liste .detail-test+.detail-test{margin-top:6px}
+.rang{font-family:"Noto Serif",Georgia,serif;font-size:40px;font-weight:700;
+  color:var(--bleu);line-height:1}
+.classement-liste h4{font-family:"Noto Serif",Georgia,serif;font-size:23px;
+  line-height:1.25;margin:0 0 4px}
+.classement-liste h4 a{color:var(--encre);text-decoration:none}
+.classement-liste h4 a:hover{text-decoration:underline;color:var(--rouge)}
+.classement-liste .renvoi{font-size:14px;color:var(--encre-douce);margin:0 0 6px}
+.classement-liste .detail-test{font-size:15px;margin:0;max-width:44em}
+.classement-liste .meta-courte{font-size:14px;color:var(--encre-douce)}
+/* Badge tampon du test en compte réel, rectangulaire, jamais en pilule */
+.badge-test{display:inline-block;border:2px solid var(--vert);color:var(--vert);
+  font-weight:700;font-size:13px;padding:2px 8px;margin:0 0 8px;background:var(--blanc)}
+.badge-test.test-partiel{border-color:#8a5a00;color:#8a5a00}
+.badge-test.test-absent,.badge-test.test-abonnement,.badge-test.test-non-testable{
+  border-color:var(--rouge);color:var(--rouge)}
+.badge-test.test-consentement,.badge-test.test-marche-workspace{
+  border-color:var(--bleu);color:var(--bleu)}
+.badges-comptes{margin:0 0 8px}
+.badges-comptes .badge-test{margin:0 6px 6px 0}
+.badge-test.test-non-reteste{border-color:var(--ligne);color:var(--encre-douce)}
+.test-encadre{border:1px solid var(--encre);border-left:6px solid var(--vert);
+  background:var(--blanc);padding:12px 14px;margin:14px 0 6px;max-width:44em}
+.test-encadre.test-partiel{border-left-color:var(--jaune)}
+.test-encadre.test-non-testable{border-left-color:var(--rouge)}
+.test-encadre.test-marche-workspace{border-left-color:var(--bleu)}
+.test-encadre p+p{margin-top:8px}
+.test-encadre p{margin:0;font-size:15px}
+.bonus{border:2px solid var(--encre);background:var(--blanc);padding:20px 22px;margin-top:26px}
+.bonus h3{margin:0 0 6px;font-size:24px}
+.bonus p{margin:6px 0}
+/* Tableau comparatif des 12, deux comptes */
+.tableau-defile{overflow-x:auto;border-top:3px solid var(--encre);
+  border-bottom:1px solid var(--encre);margin:0 0 8px}
+table.comparatif{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.comparatif caption{text-align:left;font-weight:700;padding:12px 0 8px}
+table.comparatif th,table.comparatif td{border-top:1px solid var(--ligne);
+  padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+table.comparatif thead th{border-top:0;font-size:13px;color:var(--encre-douce)}
+table.comparatif td.num{font-family:"Noto Serif",Georgia,serif;font-size:24px;
+  font-weight:700;color:var(--bleu);white-space:nowrap}
+table.comparatif td.titre a{color:var(--encre);text-decoration:none;font-weight:700}
+table.comparatif td.titre a:hover{text-decoration:underline;color:var(--rouge)}
+.cellule-statut{font-weight:700;white-space:nowrap}
+.cellule-statut::before{content:"";display:inline-block;width:11px;height:11px;
+  margin-right:8px;background:var(--ligne)}
+.cellule-statut.test-marche::before,.cellule-statut.test-marche-premier::before{
+  background:var(--vert)}
+.cellule-statut.test-marche-workspace::before{background:var(--bleu)}
+.cellule-statut.test-partiel::before{background:var(--jaune)}
+.cellule-statut.test-absent::before,.cellule-statut.test-abonnement::before,
+.cellule-statut.test-non-testable::before{background:var(--rouge)}
+.cellule-statut.test-consentement::before{background:var(--bleu)}
+.cellule-statut.test-non-reteste{color:var(--encre-douce);font-weight:400}
+.note-tableau{font-size:14px;color:var(--encre-douce);margin:0 0 26px}
+.compte-label{display:none}
+/* Limites et journal */
+.limites{list-style:none;margin:0;padding:0}
+.limites li{border-top:1px solid var(--ligne);padding:16px 0 16px 16px;
+  border-left:6px solid var(--rouge);max-width:56em}
+.limites li:nth-child(even){border-left-color:var(--jaune)}
+.limites strong.titre-limite{display:block;font-family:"Noto Serif",Georgia,serif;
+  font-size:20px;margin-bottom:4px}
+.journal{list-style:none;margin:0;padding:0}
+.journal li{display:grid;grid-template-columns:190px 1fr;gap:24px;
+  border-top:1px solid var(--ligne);padding:14px 0}
+.journal time{font-weight:700}
+/* Registre complet */
+article.conseil{display:grid;grid-template-columns:104px 1fr 238px;gap:28px;
+  padding:30px 0 30px 18px;border-top:1px solid var(--ligne);
+  border-left:6px solid var(--cat,var(--bleu))}
+article.conseil .numero{font-family:"Noto Serif",Georgia,serif;font-size:62px;
+  font-weight:700;line-height:1;color:var(--encre)}
+article.conseil .numero::after{content:"";display:block;width:44px;height:6px;
+  background:var(--cat,var(--bleu));margin-top:10px}
+article.conseil h3{font-size:27px;line-height:1.22;margin:2px 0 6px}
+article.conseil .classement{font-size:14px;font-weight:700;color:var(--encre-douce);
+  margin:0 0 12px}
+article.conseil p{margin:0 0 14px;max-width:44em}
+article.conseil h4{font-size:15px;margin:18px 0 8px}
+ol.etapes{margin:0 0 6px;padding-left:24px}
+ol.etapes li{margin-bottom:4px}
+.prompt{border:1px solid var(--encre);background:var(--blanc);margin:16px 0 6px}
+.prompt-entete{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--ligne);padding:8px 14px}
+.prompt-entete span{font-weight:700;font-size:14px}
+.prompt-entete button{padding:6px 12px;font-size:14px}
+.prompt p{padding:14px;margin:0;white-space:pre-wrap;max-width:none}
+.france{border-left:4px solid var(--bleu);padding-left:14px;font-size:15px}
+.france strong{display:block}
+.offre{border:2px solid var(--rouge);padding:12px 14px;font-weight:700;background:var(--blanc)}
+.meta{font-size:14px}
+.meta dl{margin:0}
+.meta dt{font-weight:700;margin-top:12px}
+.meta dt:first-child{margin-top:2px}
+.meta dd{margin:2px 0 0;color:var(--encre-douce)}
+.meta dd.statut{color:var(--encre);border-left:5px solid var(--jaune);padding-left:9px}
+.meta dd.statut-test{color:var(--encre);border-left:5px solid var(--ligne);
+  padding-left:9px;font-weight:700}
+.meta dd.statut-test.test-marche,.meta dd.statut-test.test-marche-premier{
+  border-left-color:var(--vert)}
+.meta dd.statut-test.test-marche-workspace{border-left-color:var(--bleu)}
+.meta dd.statut-test.test-partiel{border-left-color:var(--jaune)}
+.meta dd.statut-test.test-absent,.meta dd.statut-test.test-abonnement,
+.meta dd.statut-test.test-non-testable{border-left-color:var(--rouge)}
+.meta dd.statut-test.test-consentement{border-left-color:var(--bleu)}
+.meta dd.statut-verifie{border-left-color:var(--vert)}
+.meta dd.statut-non-verifie{border-left-color:var(--rouge)}
+.masque{display:none !important}
+.aucun-resultat{border:2px solid var(--encre);background:var(--blanc);
+  padding:20px 22px;font-size:17px}
+/* Pied de page */
+footer{border-top:6px double var(--encre);padding:28px 0 48px;margin-top:20px;font-size:15px}
+footer ul{padding-left:20px}
+.signature{font-family:"Noto Serif",Georgia,serif;font-size:20px;margin-top:22px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:4px;padding-top:16px}
+  .chiffres{text-align:left;order:-1;padding-top:0;display:flex;
+    justify-content:space-between;align-items:flex-end;gap:6px}
+  .chiffres .etape{display:block}
+  .chiffres .etape .quoi{display:block;margin:2px 0 0;font-size:11px;
+    line-height:1.25;max-width:76px}
+  .chiffres .soixante-dix{font-size:30px}
+  .chiffres .douze{font-size:40px}
+  .chiffres .cinq{font-size:52px;color:var(--vert)}
+  .chiffres .neuf{font-size:64px;color:var(--bleu)}
+  .chiffres .fleche{display:none}
+  .chiffres .legende{display:none}
+  h1{font-size:36px;margin-bottom:10px}
+  .promesse{font-size:20px;margin-bottom:14px}
+  .bilan-grille{grid-template-columns:repeat(2,1fr);gap:12px 8px}
+  .bilan-grille .b-nombre{font-size:32px}
+  .hero p.explication{font-size:16px}
+  .recherche-grille{grid-template-columns:1fr}
+  ol.classement-liste li{grid-template-columns:52px 1fr;gap:14px}
+  .classement-liste .meta-courte{grid-column:2}
+  article.conseil{grid-template-columns:58px 1fr;gap:16px;padding-left:12px}
+  article.conseil .numero{font-size:38px}
+  article.conseil .meta{grid-column:2}
+  .journal li{grid-template-columns:1fr;gap:2px}
+  .conteneur{padding:0 18px}
+}
+@media (max-width:700px){
+  .tableau-defile{overflow-x:visible}
+  table.comparatif{min-width:0}
+  table.comparatif thead{display:none}
+  table.comparatif tr{display:grid;grid-template-columns:46px 1fr;
+    border-top:1px solid var(--ligne);padding:12px 0}
+  table.comparatif td{border-top:0;padding:2px 0}
+  table.comparatif td.num{grid-row:span 4}
+  table.comparatif td.titre{padding-bottom:6px}
+  .compte-label{display:inline;color:var(--encre-douce)}
+  .cellule-statut{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .actions,.recherche,.prompt-entete button{display:none}
+  body{background:#fff}
+}
+
+/* Pages piliers, index et pages problème */
+.piliers-liste{list-style:none;margin:0;padding:0}
+.piliers-liste li{display:grid;grid-template-columns:64px 1fr;gap:20px;
+  padding:18px 0 18px 16px;border-top:1px solid var(--ligne);
+  border-left:6px solid var(--bleu)}
+.piliers-liste .rang-pilier{font-family:"Noto Serif",Georgia,serif;font-size:38px;
+  font-weight:700;color:var(--rouge);line-height:1}
+.piliers-liste h3{font-size:24px;line-height:1.25;margin:0 0 6px}
+.piliers-liste h3 a{color:var(--encre);text-decoration:none}
+.piliers-liste h3 a:hover{text-decoration:underline;color:var(--rouge)}
+.piliers-liste p{margin:0;max-width:46em}
+.pilier-hero{padding:30px 0 26px;border-bottom:6px double var(--encre)}
+.pilier-hero h1{font-size:clamp(34px,4.6vw,54px)}
+.reponse-dabord{border:2px solid var(--encre);border-left:8px solid var(--vert);
+  background:var(--blanc);padding:20px 22px;margin:0 0 8px}
+.reponse-dabord p{margin:0 0 12px;max-width:46em}
+.reponse-dabord p:last-child{margin-bottom:0}
+.preuve-pilier{border-top:1px solid var(--ligne);padding:14px 0 14px 16px;
+  border-left:6px solid var(--bleu);max-width:56em}
+.preuve-pilier strong.titre-preuve{display:block;font-family:"Noto Serif",Georgia,serif;
+  font-size:20px;margin-bottom:4px}
+.preuve-pilier p{margin:0;max-width:46em}
+.deuxieme-clic{border:2px solid var(--encre);background:var(--blanc);
+  padding:22px 24px;margin:34px 0 10px}
+.deuxieme-clic h2{font-size:28px}
+.deuxieme-clic ul{margin:0;padding-left:22px}
+.deuxieme-clic li{margin-bottom:8px}
+.fil-ariane{font-size:15px;margin:0 0 16px}
+@media (max-width:900px){
+  .piliers-liste li{grid-template-columns:44px 1fr;gap:12px}
+  .piliers-liste .rang-pilier{font-size:30px}
+  .pilier-hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#reponse">Aller directement à la réponse</a>
+<div class="barres" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="conteneur">
+  <header>
+    <div class="ligne-haut">
+      <span><strong>Page pilier 2 sur 5</strong> · testé en France · 24 décembre 2026</span>
+      <span class="non-affilie">Compilation indépendante, non affiliée à Google</span>
+    </div>
+    <div class="pilier-hero">
+      <p class="fil-ariane"><a href="index.html">Registre des 70 conseils</a> ·
+      <a href="index.html#piliers">Les cinq pages piliers</a></p>
+      <p class="registre-mention">Compilation indépendante, non affiliée à Google ·
+      tests du 24 décembre 2026 en France, deux comptes seulement : 5 conseils
+      marchent sur le premier compte, 9 sur 12 avec un compte Workspace
+      professionnel, limites dites.</p>
+      <h1>Gemini absent dans Gmail en France : les vérifications dans le bon ordre</h1>
+    </div>
+  </header>
+  <main>
+    <section id="reponse" aria-labelledby="titre-reponse">
+      <h2 id="titre-reponse">La réponse d'abord</h2>
+      <div class="reponse-dabord">
+        <p>Réponse courte : sur nos deux comptes testés en France le 24 décembre 2026, tout dépendait du compte. Sur le premier compte, aucun panneau Gemini dans Gmail : le panneau latéral se limitait à Agenda, Keep, Tasks et Contacts, avec un lien « Mettre à niveau ». Sur le compte Workspace professionnel, le bouton « Demander Gemini » était présent dans Gmail, le panneau s&#x27;ouvrait et répondait.</p>
+        <p>Si le bouton n&#x27;apparaît pas chez vous, commencez donc par identifier votre type de compte avant de chercher un réglage caché. C&#x27;est l&#x27;écart que notre comparaison a mesuré, conseils n° 36 et n° 7.</p>
+      </div>
+    </section>
+    <section aria-labelledby="titre-preuve">
+      <h2 id="titre-preuve">La preuve datée, compte par compte</h2>
+        <div class="preuve-pilier">
+          <strong class="titre-preuve">Premier compte, 24 décembre 2026, France</strong>
+          <p>Absent pour les conseils n° 36 et n° 7. Aucun panneau Gemini dans Gmail, panneau latéral limité à Agenda, Keep, Tasks et Contacts, lien « Mettre à niveau ». Recherche classique avec filtres seulement, question en langage courant non posable dans Gmail. Aucun contenu de boîte reproduit.</p>
+        </div>
+        <div class="preuve-pilier">
+          <strong class="titre-preuve">Compte Workspace professionnel, 24 décembre 2026, France</strong>
+          <p>Marche pour les conseils n° 36 et n° 7. Bouton « Demander Gemini » présent, panneau ouvert, réponses arrivées aux questions posées. Aucune source citée visible dans les réponses. La barre de recherche classique reste inchangée : le langage courant passe par le panneau.</p>
+        </div>
+    </section>
+    <section>
+      <h2>Trois objets à ne pas confondre</h2>
+        <p>Le panneau « Demander Gemini » : c&#x27;est lui que nous avons testé, présent sur le Workspace, absent sur le premier compte. Les résumés de fils et l&#x27;aide à l&#x27;écriture sont deux autres objets, que ce test n&#x27;a pas mesurés. Les confondre fait chercher le mauvais bouton au mauvais endroit.</p>
+        <p>Notre preuve porte donc sur le panneau et ses réponses, pas sur toutes les fonctions Gemini de Gmail.</p>
+      <h2>Les vérifications, dans l&#x27;ordre</h2>
+        <p>Un, le type de compte : compte personnel ou compte Workspace professionnel, et quelle formule est affichée dans votre compte. Deux, le panneau latéral de Gmail : quelles icônes y figurent, et un lien « Mettre à niveau » remplace-t-il Gemini. Trois, les fonctionnalités intelligentes de votre compte, si l&#x27;écran les mentionne. Quatre, pour un compte Workspace, l&#x27;administrateur du domaine, qui peut activer ou couper ces fonctions.</p>
+        <p>Cet ordre vient de notre test : le même geste, le même jour, en France, a donné absent sur un compte et présent sur l&#x27;autre. Le type de compte passe avant les réglages fins.</p>
+    </section>
+    <section aria-labelledby="titre-tester">
+      <h2 id="titre-tester">Quoi tester chez vous, sans rien activer à l'aveugle</h2>
+      <ol class="etapes">
+        <li>Ouvrez Gmail et regardez le panneau latéral : notez les icônes présentes et l&#x27;absence ou la présence d&#x27;un bouton Gemini.</li>
+        <li>Notez votre type de compte et la formule affichée, sans partager aucune adresse ni aucun contenu de boîte.</li>
+        <li>Si le panneau « Demander Gemini » est présent, posez une question simple et vérifiez si la réponse cite ses sources.</li>
+        <li>Notez la date et le résultat. Un retour daté par type de compte vaut mieux qu&#x27;une impression.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="titre-limites-pilier">
+      <h2 id="titre-limites-pilier">Les limites, dites plainement</h2>
+      <ul class="limites">
+        <li><strong class="titre-limite">Limite</strong>Deux comptes seulement, le 24 décembre 2026, en France. Cela ne prouve ni une absence définitive sur les comptes personnels en France, ni une présence sur tous les comptes Workspace.</li>
+        <li><strong class="titre-limite">Limite</strong>Sur le Workspace, aucune source citée n&#x27;était visible dans les réponses du panneau. À vérifier chez vous avant de faire confiance à une réponse.</li>
+        <li><strong class="titre-limite">Limite</strong>Le bilan complet des 12 conseils testés : 5 marchent sur le premier compte, 9 sur 12 avec un compte Workspace professionnel, dont ces 2 Gmail débloqués seulement sur le Workspace.</li>
+      </ul>
+    </section>
+    <div class="deuxieme-clic">
+      <h2>Le deuxième clic</h2>
+      <ul>
+          <li><a href="index.html#conseil-36">Conseil n° 36 dans le registre : Retrouver ses abonnements oubliés dans Gmail</a>, geste, prompt et statut datés du 24 décembre 2026.</li>
+          <li><a href="index.html#conseil-7">Conseil n° 7 dans le registre : Chercher dans Gmail en langage courant</a>, geste, prompt et statut datés du 24 décembre 2026.</li>
+        <li><a href="index.html?produit=Gmail#registre">Voir les conseils Gmail dans l&#x27;index filtré</a>, recherche et
+        filtres du registre des 70.</li>
+        <li>Problème suivant : <a href="demander-a-maps-france.html">Demander à Maps en France : bouton absent, usages réels et limites</a>.</li>
+        <li>Problème précédent : <a href="surveillance-mode-ia-france.html">Surveillance Google Mode IA en France : ce qui marche le 24 décembre 2026</a>.</li>
+        <li><a href="index.html">Retour à l'index des 70 conseils</a> : comparaison
+        des deux comptes, limites et registre complet cherchable.</li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    <h2 class="serif" style="font-size:24px">Sources, datées</h2>
+    <ul>
+      <li>Liste officielle de Google, 21 décembre 2026, Molly McHugh-Johnson :
+        <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" rel="noopener">blog.google, les 70 conseils IA de 2026</a>.</li>
+        <li>Source officielle du conseil n° 36 : <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" rel="noopener">lire la source</a>.</li>
+        <li>Source officielle du conseil n° 7 : <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" rel="noopener">lire la source</a>.</li>
+      <li>Tests du 24 décembre 2026 en France, deux comptes : 5 conseils marchent
+        sur le premier compte, 9 sur 12 avec un compte Workspace professionnel,
+        2 partiels sur les deux comptes, 1 non testable. Deux comptes, un jour,
+        limites dites ci-dessus. Aucun contenu personnel de messagerie n'est
+        reproduit sur cette page.</li>
+    </ul>
+    <p>Compilation indépendante, non affiliée à Google. Les noms de produits cités
+    appartiennent à leurs propriétaires. Rien sur cette page ne remplace la lecture
+    des conditions affichées dans votre propre compte.</p>
+    <p class="signature">Page compilée et datée le 24 décembre 2026. Rien n'est
+    publié à cette date.</p>
+  </footer>
+</div>
+</body>
+</html>
